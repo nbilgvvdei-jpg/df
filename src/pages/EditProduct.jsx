@@ -12,7 +12,7 @@ const EditProduct = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
-    fetch(`https://dummyjson.com/products/${id}`)
+    fetch(`http://localhost:5000/products/${id}`)
       .then((res) => {
         if (!res.ok) throw new Error("Бүтээгдэхүүнийг татаж чадсангүй.");
         return res.json();
@@ -38,7 +38,7 @@ const EditProduct = () => {
     };
 
     try {
-      const response = await fetch(`https://dummyjson.com/products/${id}`, {
+      const response = await fetch(`http://localhost:5000/products/${id}`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",

@@ -17,7 +17,7 @@ const AddProduct = () => {
     };
 
     try {
-      const response = await fetch("https://dummyjson.com/products/add", {
+      const response = await fetch("http://localhost:5000/products/add", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

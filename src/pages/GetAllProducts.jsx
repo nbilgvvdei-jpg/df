@@ -6,7 +6,7 @@ function GetAllProducts() {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    fetch("https://dummyjson.com/products")
+    fetch("http://localhost:5000/api/products")
       .then((res) => {
         if (!res.ok) {
           throw new Error(
@@ -16,7 +16,7 @@ function GetAllProducts() {
         return res.json();
       })
       .then((data) => {
-        setProducts(data.products);
+        setProducts(data);
         setError(null);
       })
       .catch((err) => {
@@ -37,7 +37,7 @@ function GetAllProducts() {
     }
 
     try {
-      const response = await fetch(`https://dummyjson.com/products/${id}`, {
+      const response = await fetch(`http://localhost:5000${id}`, {
         method: "DELETE",
       });
 
@@ -99,57 +99,59 @@ function GetAllProducts() {
           gap: "15px",
         }}
       >
-        {products.map((p) => (
-          <Link
-            to={`/single/${p.id}`}
-            key={p.id}
-            style={{
-              textDecoration: "none",
-              color: "inherit",
-            }}
-          >
-            <div
-              style={{
-                border: "1px solid #ddd",
-                borderRadius: "10px",
-                padding: "10px",
-                textAlign: "center",
-                cursor: "pointer",
-                transition: "box-shadow 0.3s",
-              }}
-            >
-              <img
-                src={p.thumbnail}
-                alt={p.title}
+        {products.length > 0
+          ? products?.map((p) => (
+              <Link
+                to={`/single/${p.id}`}
+                key={p.id}
                 style={{
-                  width: "100%",
-                  height: "150px",
-                  objectFit: "cover",
-                  borderRadius: "8px",
-                }}
-              />
-              <h3 style={{ fontSize: "16px" }}>{p.title}</h3>
-              <p>${p.price}</p>
-              <p>Рейтинг: {p.rating}</p>
-
-              <button
-                onClick={(e) => handleDelete(p.id, e)}
-                style={{
-                  marginTop: "10px",
-                  padding: "8px 12px",
-                  backgroundColor: "#dc3545",
-                  color: "white",
-                  border: "none",
-                  borderRadius: "5px",
-                  cursor: "pointer",
-                  fontSize: "14px",
+                  textDecoration: "none",
+                  color: "inherit",
                 }}
               >
-                Устгах
-              </button>
-            </div>
-          </Link>
-        ))}
+                <div
+                  style={{
+                    border: "1px solid #ddd",
+                    borderRadius: "10px",
+                    padding: "10px",
+                    textAlign: "center",
+                    cursor: "pointer",
+                    transition: "box-shadow 0.3s",
+                  }}
+                >
+                  <img
+                    src={p.thumbnail}
+                    alt={p.title}
+                    style={{
+                      width: "100%",
+                      height: "150px",
+                      objectFit: "cover",
+                      borderRadius: "8px",
+                    }}
+                  />
+                  <h3 style={{ fontSize: "16px" }}>{p.title}</h3>
+                  <p>${p.price}</p>
+                  <p>Рейтинг: {p.rating}</p>
+
+                  <button
+                    onClick={(e) => handleDelete(p.id, e)}
+                    style={{
+                      marginTop: "10px",
+                      padding: "8px 12px",
+                      backgroundColor: "#dc3545",
+                      color: "white",
+                      border: "none",
+                      borderRadius: "5px",
+                      cursor: "pointer",
+                      fontSize: "14px",
+                    }}
+                  >
+                    Устгах
+                  </button>
+                </div>
+              </Link>
+            ))
+          : null}
       </div>
     </div>
   );
